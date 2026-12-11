@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dentigo — Project Roadmap Infographic</title>
+<style>
+:root{--blue:#0B2A6F;--blue2:#1747B8;--purple:#6D3FD6;--cyan:#06B6D4;--orange:#F59E0B;--green:#16A34A;--ink:#0F172A;--mute:#475569;--bg:#F4F6FB;--card:#fff;--line:#D5DCEB}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#E5E9F3}
+body{display:flex;align-items:center;justify-content:center;overflow:hidden;font-family:"Segoe UI",Inter,system-ui,-apple-system,Arial,sans-serif;color:var(--ink)}
+#stage{width:1920px;height:1080px;flex:none;position:relative;background:linear-gradient(135deg,#fff 0%,#F4F6FB 60%,#EEF2FB 100%);overflow:hidden;transform-origin:center center}
+#stage:before{content:"";position:absolute;right:-180px;top:-220px;width:620px;height:620px;border-radius:50%;background:radial-gradient(circle,rgba(109,63,214,.14),transparent 70%)}
+#stage:after{content:"";position:absolute;left:-200px;bottom:-260px;width:640px;height:640px;border-radius:50%;background:radial-gradient(circle,rgba(6,182,212,.13),transparent 70%)}
+.z{position:relative;z-index:1}
+/* header */
+header{height:112px;padding:20px 56px 0;display:flex;align-items:center;justify-content:space-between}
+.depi{display:flex;align-items:center;gap:14px;height:86px}
+.depi .mark{width:62px;height:62px;border-radius:16px;background:linear-gradient(135deg,var(--blue),var(--purple));display:grid;place-items:center;color:#fff;font-weight:800;font-size:22px;letter-spacing:1px;box-shadow:0 8px 20px rgba(23,71,184,.3)}
+.depi b{display:block;font-size:26px;letter-spacing:3px;color:var(--blue);line-height:1}
+.depi span{display:block;font-size:13.5px;color:var(--mute);margin-top:5px}
+.depi em{display:block;font-style:normal;font-size:13.5px;margin-top:3px;color:var(--purple);font-weight:700}
+.title{text-align:right}
+.title h1{font-size:50px;line-height:1;color:var(--blue);letter-spacing:-.5px}
+.title h1 i{font-style:normal;background:linear-gradient(90deg,var(--purple),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+.title p{font-size:20px;color:var(--mute);margin-top:8px}
+/* roadmap */
+.road{display:grid;grid-template-columns:1fr 1fr 1.18fr 1.5fr 1.2fr 1fr;gap:26px;padding:22px 56px 0;height:790px}
+.col{background:var(--card);border-radius:22px;padding:20px 18px 18px;box-shadow:0 12px 30px rgba(15,23,42,.08);border:1px solid rgba(213,220,235,.8);position:relative;display:flex;flex-direction:column}
+.col:not(:last-child):after{content:"";position:absolute;right:-26px;top:50px;width:26px;height:3px;background:linear-gradient(90deg,var(--cyan),var(--purple))}
+.col:not(:last-child):before{content:"";position:absolute;right:-27px;top:44px;border-left:11px solid var(--purple);border-top:7px solid transparent;border-bottom:7px solid transparent;z-index:2}
+.step{position:absolute;top:-14px;left:18px;font-size:13px;font-weight:800;color:#fff;padding:3px 12px;border-radius:99px;letter-spacing:1px}
+.ico{width:62px;height:62px;border-radius:15px;display:grid;place-items:center;margin-bottom:12px}
+.ico svg{width:30px;height:30px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+h2{font-size:27px;color:var(--blue);margin-bottom:14px;line-height:1.1}
+ul{list-style:none}
+li{font-size:19px;line-height:1.3;color:var(--ink);padding:8px 0 8px 20px;position:relative}
+li:before{content:"";position:absolute;left:0;top:17px;width:9px;height:9px;border-radius:50%;background:var(--c,var(--cyan))}
+li small{display:block;font-size:14.5px;color:var(--mute)}
+.stats{margin-top:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding-top:12px}
+.stats div{background:#F1F5FF;border-radius:12px;text-align:center;padding:9px 2px}
+.stats b{display:block;font-size:32px;color:var(--blue2);line-height:1}
+.stats span{font-size:14px;color:var(--mute)}
+.roles li{padding:9px 0;display:flex;align-items:center;gap:10px}
+.roles li:before{display:none}
+.dot{width:12px;height:12px;border-radius:4px;flex:none}
+.note{margin-top:auto;font-size:13.5px;color:var(--mute);background:#FFF7E6;border-left:4px solid var(--orange);padding:8px 10px;border-radius:8px}
+/* architecture */
+.arch{display:flex;flex-direction:column;gap:0;flex:1}
+.lay{flex:1;border-radius:12px;padding:8px 12px;border:1.5px solid;background:#fff;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.lay b{font-size:19px;color:var(--blue)}
+.lay span{font-size:14px;color:var(--mute);text-align:right}
+.ar{height:18px;flex:none;display:flex;justify-content:center;align-items:center}
+.ar:before{content:"";width:2.5px;height:100%;background:var(--purple)}
+.ext{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+/* badges */
+.bd{display:flex;flex-wrap:wrap;gap:8px}
+.b{font-size:17px;font-weight:600;padding:9px 15px;border-radius:99px;color:#fff}
+.grp{font-size:13.5px;font-weight:800;letter-spacing:1.2px;color:var(--mute);margin:18px 0 9px;text-transform:uppercase}
+.grp:first-of-type{margin-top:0}
+/* outcomes */
+.out{margin:22px 56px 0;height:104px;border-radius:22px;background:linear-gradient(100deg,var(--blue) 0%,#2A3FA8 55%,var(--purple) 100%);display:flex;align-items:center;padding:0 28px;gap:22px;box-shadow:0 14px 34px rgba(11,42,111,.28)}
+.out h3{color:#fff;font-size:24px;line-height:1.1;flex:none;padding-right:22px;border-right:2px solid rgba(255,255,255,.3)}
+.out h3 small{display:block;font-size:13px;font-weight:500;opacity:.8;margin-top:5px;letter-spacing:1px}
+.chips{display:flex;gap:10px;flex-wrap:nowrap}
+.chip{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);color:#fff;font-size:16.5px;font-weight:600;padding:10px 13px;border-radius:12px;white-space:nowrap}
+.chip:before{content:"✔";color:#4ADE80;margin-right:7px;font-weight:900}
+</style>
+</head>
+<body>
+<div id="stage">
+<div class="z">
+<header>
+  <div class="depi">
+    <div class="mark">DEPI</div>
+    <div><b>DEPI</b><span>Digital Egypt Pioneers Initiative</span><em>Track: Full Stack .NET</em></div>
+  </div>
+  <div class="title">
+    <h1>Dentigo — <i>Dental Lab Management System</i></h1>
+    <p>Role-based web app: patient registration → dental cases → treatment plans → lab designs → appointments → payments</p>
+  </div>
+</header>
+
+<section class="road">
+
+  <!-- 1 Overview -->
+  <div class="col">
+    <span class="step" style="background:var(--blue2)">01 OVERVIEW</span>
+    <div class="ico" style="background:linear-gradient(135deg,var(--blue2),var(--cyan))"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3M7 9h5M7 13h9"/></svg></div>
+    <h2>Project Overview</h2>
+    <ul>
+      <li>Complete dental lab workflow in one system</li>
+      <li>Each role sees only its own workspace</li>
+      <li>Real data only, no seed data in production flows</li>
+      <li>English / Arabic (RTL) + Dark mode</li>
+    </ul>
+    <div class="stats">
+      <div><b>5</b><span>Roles</span></div>
+      <div><b>17</b><span>Entities</span></div>
+      <div><b>4</b><span>Layers</span></div>
+    </div>
+  </div>
+
+  <!-- 2 Users -->
+  <div class="col">
+    <span class="step" style="background:var(--purple)">02 USERS</span>
+    <div class="ico" style="background:linear-gradient(135deg,var(--purple),var(--blue2))"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/><circle cx="17.5" cy="9" r="2.4"/><path d="M17 14c2.5.2 4.2 2.2 4.2 5"/></svg></div>
+    <h2>Users &amp; Roles</h2>
+    <ul class="roles">
+      <li><i class="dot" style="background:var(--blue2)"></i><div><b>Doctor</b><small>Cases, plans, prices, review</small></div></li>
+      <li><i class="dot" style="background:var(--cyan)"></i><div><b>Secretary</b><small>Patients, appointments, payments</small></div></li>
+      <li><i class="dot" style="background:var(--purple)"></i><div><b>Lab Technician</b><small>Uploads design versions</small></div></li>
+      <li><i class="dot" style="background:var(--orange)"></i><div><b>X-Ray</b><small>Uploads X-rays on request</small></div></li>
+      <li><i class="dot" style="background:var(--green)"></i><div><b>Administrator</b><small>Full access, user management</small></div></li>
+    </ul>
+  </div>
+
+  <!-- 3 Features -->
+  <div class="col">
+    <span class="step" style="background:var(--green)">03 FEATURES</span>
+    <div class="ico" style="background:linear-gradient(135deg,var(--green),var(--cyan))"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><path d="M14 17.2l2.4 2.4 4.6-5"/></svg></div>
+    <h2>Core Features</h2>
+    <ul>
+      <li style="--c:var(--blue2)">Dental Cases<small>New → … → Approved → Completed</small></li>
+      <li style="--c:var(--purple)">Treatment Plans<small>Ready-made ortho / implant / crown</small></li>
+      <li style="--c:var(--cyan)">Lab Designs<small>Versions v1, v2… + revisions</small></li>
+      <li style="--c:var(--orange)">Appointments &amp; X-Ray requests</li>
+      <li style="--c:var(--green)">Payments<small>Cash, InstaPay, Stripe + audit log</small></li>
+      <li style="--c:var(--blue2)">Dashboard &amp; real-time notifications</li>
+    </ul>
+  </div>
+
+  <!-- 4 Architecture -->
+  <div class="col">
+    <span class="step" style="background:var(--blue)">04 ARCHITECTURE</span>
+    <div class="ico" style="background:linear-gradient(135deg,var(--blue),var(--purple))"><svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5M3 17.5l9 5 9-5" opacity=".8"/></svg></div>
+    <h2>Clean Architecture</h2>
+    <div class="arch">
+      <div class="lay" style="border-color:var(--cyan)"><b>Browser</b><span>Razor · HTML/CSS · JS</span></div><div class="ar"></div>
+      <div class="lay" style="border-color:var(--blue2)"><b>Presentation</b><span>MVC Controllers · Auth</span></div><div class="ar"></div>
+      <div class="lay" style="border-color:var(--purple)"><b>Application</b><span>Interfaces · DTOs</span></div><div class="ar"></div>
+      <div class="lay" style="border-color:var(--orange)"><b>Infrastructure</b><span>*BL · EF Core · Repos</span></div><div class="ar"></div>
+      <div class="lay" style="border-color:var(--green)"><b>Domain</b><span>Entities · Enums</span></div><div class="ar"></div>
+      <div class="lay" style="border-color:var(--blue);background:#EEF3FF"><b>SQL Server</b><span>+ File Storage</span></div>
+    </div>
+    <div class="ext">
+      <span class="b" style="background:var(--cyan);font-size:13px;padding:5px 10px">SignalR</span>
+      <span class="b" style="background:var(--purple);font-size:13px;padding:5px 10px">Stripe</span>
+      <span class="b" style="background:var(--orange);font-size:13px;padding:5px 10px">Google Sign-in</span>
+      <span class="b" style="background:var(--green);font-size:13px;padding:5px 10px">Email (SMTP)</span>
+    </div>
+  </div>
+
+  <!-- 5 Tech -->
+  <div class="col">
+    <span class="step" style="background:var(--cyan)">05 TECH STACK</span>
+    <div class="ico" style="background:linear-gradient(135deg,var(--cyan),var(--blue2))"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></div>
+    <h2>Technology Stack</h2>
+    <div class="grp">Backend</div>
+    <div class="bd"><span class="b" style="background:var(--blue2)">ASP.NET Core 8 MVC</span><span class="b" style="background:var(--purple)">C# 12</span><span class="b" style="background:var(--blue)">EF Core 8</span><span class="b" style="background:var(--cyan)">SignalR</span></div>
+    <div class="grp">Frontend</div>
+    <div class="bd"><span class="b" style="background:var(--purple)">Razor Views</span><span class="b" style="background:var(--orange)">HTML / CSS</span><span class="b" style="background:var(--blue2)">JavaScript</span></div>
+    <div class="grp">Data &amp; Security</div>
+    <div class="bd"><span class="b" style="background:var(--blue)">SQL Server</span><span class="b" style="background:var(--green)">Cookie Auth</span><span class="b" style="background:var(--purple)">BCrypt</span></div>
+    <div class="grp">Integrations</div>
+    <div class="bd"><span class="b" style="background:var(--cyan)">Stripe</span><span class="b" style="background:var(--orange)">Google OAuth</span></div>
+  </div>
+
+  <!-- 6 Future -->
+  <div class="col">
+    <span class="step" style="background:var(--orange)">06 NEXT</span>
+    <div class="ico" style="background:linear-gradient(135deg,var(--orange),var(--purple))"><svg viewBox="0 0 24 24"><path d="M5 19c0-6 4-12 14-14-1 10-8 14-14 14z"/><path d="M9 15c1-3 3-5 6-6"/></svg></div>
+    <h2>Future Improvements</h2>
+    <ul>
+      <li style="--c:var(--orange)">Calendar view for appointments</li>
+      <li style="--c:var(--orange)">Payment receipts (PDF)</li>
+      <li style="--c:var(--orange)">Lab design preview (STL / image)</li>
+      <li style="--c:var(--orange)">Email / SMS reminders</li>
+      <li style="--c:var(--orange)">Multi-clinic support</li>
+      <li style="--c:var(--orange)">Unit tests + CI</li>
+    </ul>
+  </div>
+</section>
+
+<section class="out">
+  <h3>Project Outcomes<small>FROM THE REPOSITORY</small></h3>
+  <div class="chips">
+    <span class="chip">Working Web Application</span>
+    <span class="chip">Role-based Dashboard</span>
+    <span class="chip">Source Code</span>
+    <span class="chip">Payment Audit Log</span>
+    <span class="chip">README &amp; Guides</span>
+    <span class="chip">Arabic + Dark Mode</span>
+  </div>
+</section>
+</div>
+</div>
+<script>
+function fit(){var s=Math.min(innerWidth/1920,innerHeight/1080);document.getElementById('stage').style.transform='scale('+s+')'}
+addEventListener('resize',fit);fit();
+</script>
+</body>
+</html>
+
