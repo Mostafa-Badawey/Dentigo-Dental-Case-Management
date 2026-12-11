@@ -16,7 +16,7 @@ Dentigo is a web application for organizing dental treatment cases and coordinat
 - Diagrams/ — supplied project diagrams PDF.
 - Documentation/ — supplied SRS and MVP change register.
 - API Documentation/ — MVC route reference.
-- Presentation/ — one-slide infographic. No separate PPTX is included in the supplied files.
+- Presentation/ — one-slide infographic and bilingual project presentation, both supplied as HTML (no PPTX file).
 
 ## Technology
 
