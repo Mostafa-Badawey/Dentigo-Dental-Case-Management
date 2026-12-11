@@ -14,9 +14,9 @@ Dentigo is a web application for organizing dental treatment cases and coordinat
 - Source-Code/ — full .NET solution: Domain, Application, Infrastructure, and Presentation projects.
 - Database-Design/ — database design PDF, ERD source, and safe incremental SQL scripts.
 - Diagrams/ — supplied project diagrams PDF.
-- Documentation/ — supplied SRS and MVP change register.
+- Documentation/ — project overview PDF, supplied SRS and MVP change register.
 - API Documentation/ — MVC route reference.
-- Presentation/ — one-slide infographic and bilingual project presentation, both supplied as HTML (no PPTX file).
+- Presentation/ — one-slide infographic, supplied bilingual HTML presentation, and reviewer-ready PPTX deck.
 
 ## Technology
 
