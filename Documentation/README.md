@@ -1,9 +1,8 @@
 # Dentigo Documentation
 
-This folder is reserved for project scope and requirements documents.
+The source PDFs are present in this folder:
 
-Expected source files:
 - `MVP.pdf` — MVP scope and change register.
-- `Dentigo_SRS_` — Software Requirements Specification.
+- `Dentigo_SRS_.pdf` — Software Requirements Specification.
 
-> The original PDFs themselves have not been uploaded to this repository yet.
+See `REPOSITORY_AUDIT.md` for the repository review notes and known requirements gap.
