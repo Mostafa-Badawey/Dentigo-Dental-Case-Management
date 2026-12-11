@@ -1,0 +1,156 @@
+erDiagram
+    USER {
+        int Id PK
+        string Email
+        int Role
+    }
+    PATIENT {
+        int Id PK
+        string FullName
+    }
+    TOOTH {
+        int Id PK
+        int PatientId FK
+    }
+    CLINICAL_FINDING {
+        int Id PK
+        int PatientId FK
+        int ToothId FK
+        int DentalCaseId FK
+        int CreatedByUserId FK
+    }
+    DENTAL_CASE {
+        int Id PK
+        int PatientId FK
+        int ToothId FK
+        int CreatedByUserId FK
+        int Status
+    }
+    CASE_FILE {
+        int Id PK
+        int PatientId FK
+        int DentalCaseId FK
+        int ToothId FK
+        int UploadedByUserId FK
+    }
+    DESIGN_REQUEST {
+        int Id PK
+        int DentalCaseId FK
+        int RequestedByUserId FK
+        int AssignedLabUserId FK
+    }
+    DESIGN_VERSION {
+        int Id PK
+        int DentalCaseId FK
+        int CaseFileId FK
+        int DesignRequestId FK
+        int SubmittedByUserId FK
+    }
+    CASE_HISTORY_EVENT {
+        int Id PK
+        int DentalCaseId FK
+        int ActorUserId FK
+        int RelatedFileId FK
+        int RelatedDesignVersionId FK
+        int TargetUserId FK
+    }
+    TREATMENT_PLAN {
+        int Id PK
+        int PatientId FK
+        int DentalCaseId FK
+        int CreatedByUserId FK
+    }
+    PROCEDURE {
+        int Id PK
+        int TreatmentPlanId FK
+        int DentalCaseId FK
+    }
+    AGREED_COST_CHANGE_LOG {
+        int Id PK
+        int TreatmentPlanId FK
+        int ChangedByUserId FK
+    }
+    APPOINTMENT {
+        int Id PK
+        int PatientId FK
+        int DoctorId FK
+        int CreatedByUserId FK
+    }
+    PAYMENT {
+        int Id PK
+        int PatientId FK
+        int TreatmentPlanId FK
+        int AppointmentId FK
+        int DentalCaseId FK
+        int RecordedByUserId FK
+    }
+    PAYMENT_AUDIT_LOG {
+        int Id PK
+        int PaymentId FK
+        int ChangedByUserId FK
+    }
+    ONLINE_CHECKOUT {
+        int Id PK
+        int PatientId FK
+        int TreatmentPlanId FK
+        int AppointmentId FK
+        int CreatedByUserId FK
+    }
+    NOTIFICATION {
+        int Id PK
+        int RecipientUserId FK
+        int DentalCaseId FK
+    }
+
+    PATIENT ||--o{ TOOTH : has
+    PATIENT ||--o{ CLINICAL_FINDING : has
+    PATIENT ||--o{ DENTAL_CASE : has
+    PATIENT ||--o{ CASE_FILE : has
+    PATIENT ||--o{ TREATMENT_PLAN : has
+    PATIENT ||--o{ PAYMENT : has
+    PATIENT o|--o{ APPOINTMENT : books
+    PATIENT ||--o{ ONLINE_CHECKOUT : pays
+
+    TOOTH ||--o{ CLINICAL_FINDING : records
+    TOOTH o|--o{ DENTAL_CASE : concerns
+    TOOTH o|--o{ CASE_FILE : relates
+
+    DENTAL_CASE o|--o{ CLINICAL_FINDING : references
+    DENTAL_CASE ||--o{ CASE_FILE : contains
+    DENTAL_CASE ||--o{ DESIGN_REQUEST : requests
+    DENTAL_CASE ||--o{ DESIGN_VERSION : tracks
+    DENTAL_CASE ||--o{ CASE_HISTORY_EVENT : records
+    DENTAL_CASE o|--o{ TREATMENT_PLAN : links
+    DENTAL_CASE o|--o{ PROCEDURE : links
+    DENTAL_CASE o|--o{ PAYMENT : relates
+    DENTAL_CASE o|--o{ NOTIFICATION : about
+
+    DESIGN_REQUEST o|--o{ DESIGN_VERSION : receives
+    CASE_FILE ||--o{ DESIGN_VERSION : source
+    CASE_FILE o|--o{ CASE_HISTORY_EVENT : referenced_by
+    DESIGN_VERSION o|--o{ CASE_HISTORY_EVENT : referenced_by
+
+    TREATMENT_PLAN ||--o{ PROCEDURE : contains
+    TREATMENT_PLAN ||--o{ AGREED_COST_CHANGE_LOG : records
+    TREATMENT_PLAN o|--o{ PAYMENT : receives
+    TREATMENT_PLAN o|--o{ ONLINE_CHECKOUT : pays
+
+    APPOINTMENT o|--o{ PAYMENT : receives
+    APPOINTMENT o|--o{ ONLINE_CHECKOUT : pays
+    PAYMENT ||--o{ PAYMENT_AUDIT_LOG : records
+
+    USER ||--o{ DENTAL_CASE : creates
+    USER ||--o{ CLINICAL_FINDING : creates
+    USER ||--o{ CASE_FILE : uploads
+    USER ||--o{ DESIGN_REQUEST : requests
+    USER ||--o{ DESIGN_REQUEST : assigned
+    USER ||--o{ DESIGN_VERSION : submits
+    USER o|--o{ CASE_HISTORY_EVENT : acts
+    USER ||--o{ APPOINTMENT : doctor
+    USER ||--o{ APPOINTMENT : creates
+    USER ||--o{ TREATMENT_PLAN : creates
+    USER ||--o{ AGREED_COST_CHANGE_LOG : changes
+    USER ||--o{ PAYMENT : records
+    USER ||--o{ PAYMENT_AUDIT_LOG : changes
+    USER ||--o{ ONLINE_CHECKOUT : creates
+    USER ||--o{ NOTIFICATION : receives
