@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dentigo — The Business Story</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap');
+:root{
+ --teal:#00897B;--mint:#00D6B2;--orange:#F4A261;--coral:#FF8A65;
+ --bg:#FFFDF9;--soft:#F8F1E7;--surface:#FFFFFF;--surface2:#F8F1E7;
+ --ink:#1F2E2D;--muted:#6B7B7A;--line:rgba(31,46,45,.13);
+ --shadow:0 18px 55px rgba(31,46,45,.10);
+}
+body.dark{
+ --bg:#0F1F1E;--soft:#1B2B2A;--surface:#1B2B2A;--surface2:#2E3D3C;
+ --ink:#FFFDF9;--muted:#A7B7B6;--line:rgba(255,253,249,.13);
+ --shadow:0 18px 55px rgba(0,0,0,.25);
+}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden}
+body{font-family:Inter,'Cairo',sans-serif;background:var(--bg);color:var(--ink);transition:background .35s,color .35s}
+body[dir=rtl]{font-family:'Cairo',Inter,sans-serif}
+button{font:inherit;cursor:pointer}
+.deck{height:100dvh;position:relative;overflow:hidden;background:radial-gradient(ellipse at 85% 4%,rgba(0,214,178,.10),transparent 32%),var(--bg)}
+.top{height:62px;position:absolute;inset:0 0 auto;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:0 4vw;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg) 91%,transparent);backdrop-filter:blur(14px)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.04em;font-size:16px}.logo{width:31px;height:31px;border-radius:11px;background:linear-gradient(135deg,var(--teal),var(--mint));display:grid;place-items:center;color:white;font-size:17px}
+.actions{display:flex;gap:8px;align-items:center}.action{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:11px;padding:8px 12px;font-size:12px;font-weight:700}.action:hover{border-color:var(--teal)}
+.count{font-size:11px;color:var(--muted);font-weight:700;min-width:48px;text-align:center}
+.progress{position:absolute;top:62px;left:0;right:0;height:3px;background:var(--line);z-index:11}.progress span{display:block;height:100%;width:11%;background:linear-gradient(90deg,var(--teal),var(--mint));transition:width .5s}
+.slide{position:absolute;inset:65px 0 60px;padding:4vh 7vw 3vh;display:flex;flex-direction:column;justify-content:center;overflow:auto;opacity:0;visibility:hidden;transform:translateY(22px) scale(.99);transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1),visibility .5s}
+body[dir=rtl] .slide{transform:translateY(22px) scale(.99)}
+.slide.active{opacity:1;visibility:visible;transform:translateY(0) scale(1)}
+.eyebrow{font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--teal);text-transform:uppercase;margin-bottom:13px}
+h1{font-size:clamp(39px,4.5vw,62px);line-height:1.08;letter-spacing:-.045em;font-weight:800;margin:0 0 17px;max-width:900px}
+h2{font-size:clamp(31px,3.5vw,46px);line-height:1.13;letter-spacing:-.04em;font-weight:800;margin:0 0 14px}
+h3{font-size:19px;line-height:1.25;margin:0 0 9px;font-weight:800}
+p{font-size:clamp(15px,1.25vw,18px);line-height:1.65;color:var(--muted);margin:0;max-width:880px}
+.grad{background:linear-gradient(95deg,var(--teal),var(--mint));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:4vw;align-items:center}
+.hero-visual{height:390px;position:relative;display:grid;place-items:center}
+.glow{width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(0,214,178,.24),rgba(0,137,123,.08) 52%,transparent 70%);position:absolute;animation:breathe 5s ease-in-out infinite}
+.tooth{font-size:145px;position:relative;filter:drop-shadow(0 14px 18px rgba(0,137,123,.22));animation:float 4.5s ease-in-out infinite}
+.ring{position:absolute;width:290px;height:110px;border:2px solid rgba(0,137,123,.45);border-radius:50%;transform:rotate(-22deg);animation:orbit 13s linear infinite}
+.floattag{position:absolute;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);padding:12px 15px;border-radius:14px;font-size:12px;font-weight:800}
+.floattag.a{top:17%;right:0}.floattag.b{bottom:15%;left:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:23px}.chip{border-radius:99px;padding:8px 12px;background:var(--soft);color:var(--ink);font-size:11px;font-weight:700}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:24px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:23px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:19px;padding:21px;box-shadow:var(--shadow);transition:transform .28s,border-color .28s;position:relative;overflow:hidden}
+.card:hover{transform:translateY(-4px);border-color:var(--teal)}
+.icon{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;background:rgba(0,137,123,.12);color:var(--teal);font-size:20px;margin-bottom:13px}
+.card p{font-size:14px;line-height:1.55}.problem{border-top:3px solid var(--coral)}.answer{border-top:3px solid var(--teal)}
+.quote{margin-top:19px;padding:13px 17px;border-inline-start:4px solid var(--orange);border-radius:0 12px 12px 0;background:rgba(244,162,97,.11);font-size:14px;color:var(--muted);line-height:1.55}
+.journey{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:28px}
+.journey-step{background:var(--surface);border:1px solid var(--line);border-radius:17px;padding:16px 12px;text-align:center;position:relative;min-height:158px}
+.journey-step .n{width:31px;height:31px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;background:var(--teal);color:white;font-size:13px;font-weight:800}
+.journey-step:nth-child(3n+2) .n{background:var(--orange);color:#1F2E2D}
+.journey-step:nth-child(3n) .n{background:var(--coral);color:#1F2E2D}
+.journey-step b{display:block;font-size:13px;margin-bottom:6px}.journey-step small{display:block;color:var(--muted);font-size:11px;line-height:1.45}
+.roles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:11px;margin-top:22px}
+.role{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:17px 15px;min-height:220px}
+.role .emoji{font-size:26px;margin-bottom:11px}.role h3{font-size:16px}.role p{font-size:12px;line-height:1.55}
+.role .owns{font-size:10px;font-weight:800;color:var(--teal);margin-top:12px;text-transform:uppercase;letter-spacing:.06em}
+.loop{display:grid;grid-template-columns:1fr 90px 1fr 90px 1fr;align-items:center;gap:10px;margin-top:30px}
+.loopbox{border:1px solid var(--line);background:var(--surface);border-radius:19px;padding:21px;text-align:center;min-height:145px;display:flex;flex-direction:column;justify-content:center}
+.loopbox .emoji{font-size:28px;margin-bottom:9px}.loopbox b{font-size:16px}.loopbox small{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.4}
+.arrow{font-size:31px;color:var(--orange);text-align:center;animation:pulse 1.7s infinite}
+.payment{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+.money-card{background:var(--surface);border:1px solid var(--line);border-radius:19px;padding:22px;box-shadow:var(--shadow)}
+.money-card .big{font-size:31px;font-weight:800;color:var(--teal);margin:9px 0}
+.money-card p{font-size:14px}
+.mock{margin-top:22px;background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);overflow:hidden}
+.mock-head{height:39px;background:var(--soft);display:flex;align-items:center;padding:0 14px;gap:6px}.mock-head i{width:7px;height:7px;border-radius:50%;background:var(--orange)}
+.mock-content{padding:18px;display:grid;grid-template-columns:150px 1fr;gap:15px}
+.mock-nav{background:#0F1F1E;color:#FFFDF9;border-radius:12px;padding:14px;font-size:11px}.mock-nav b{display:block;color:#25E0C3;margin-bottom:10px}.mock-nav span{display:block;padding:6px 0;color:#A7B7B6}
+.mock-main{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.mock-tile{background:var(--soft);border-radius:11px;padding:12px}.mock-tile small{font-size:10px;color:var(--muted)}.mock-tile b{display:block;font-size:18px;margin-top:7px}
+.mock-wide{grid-column:1/-1;background:var(--soft);border-radius:11px;padding:13px}.mock-line{height:7px;border-radius:8px;background:linear-gradient(90deg,var(--teal) 72%,rgba(0,137,123,.15) 72%);margin-top:12px}
+.value-list{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:25px}
+.value{background:var(--surface);border:1px solid var(--line);border-radius:17px;padding:18px}.value b{display:block;font-size:15px;margin:8px 0}.value p{font-size:12px}
+.endmark{font-size:clamp(80px,13vw,160px);text-align:center;filter:drop-shadow(0 15px 22px rgba(0,137,123,.22));animation:float 4s infinite}
+.bottom{height:60px;position:absolute;bottom:0;left:0;right:0;z-index:10;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 4vw;background:var(--bg)}
+.nav{display:flex;gap:8px}.nav button{width:39px;height:39px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:18px}.nav button:hover{background:var(--teal);color:white}
+.hint{font-size:11px;color:var(--muted)}
+.reveal{opacity:0;transform:translateY(16px)}.active .reveal{animation:appear .65s cubic-bezier(.2,.8,.2,1) forwards}.active .reveal:nth-child(2){animation-delay:.1s}.active .reveal:nth-child(3){animation-delay:.2s}.active .reveal:nth-child(4){animation-delay:.3s}.active .reveal:nth-child(5){animation-delay:.4s}.active .reveal:nth-child(6){animation-delay:.5s}
+@keyframes appear{to{opacity:1;transform:translateY(0)}}@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}@keyframes breathe{0%,100%{transform:scale(.96);opacity:.7}50%{transform:scale(1.05);opacity:1}}@keyframes orbit{to{transform:rotate(338deg)}}@keyframes pulse{50%{transform:translateX(5px);opacity:.55}}
+@media(max-width:950px){.journey{grid-template-columns:repeat(3,1fr)}.roles{grid-template-columns:repeat(3,1fr)}.hero-visual{height:300px}.tooth{font-size:120px}.grid3{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:650px){.top{height:56px;padding:0 13px}.brand{font-size:13px}.action{padding:7px 9px;font-size:10px}.progress{top:56px}.slide{inset:59px 0 56px;padding:22px 17px}.bottom{height:56px;padding:0 14px}.hero{grid-template-columns:1fr}.hero-visual{display:none}h1{font-size:38px}h2{font-size:30px}.grid2,.grid3,.payment{grid-template-columns:1fr}.journey{grid-template-columns:repeat(2,1fr)}.roles{grid-template-columns:repeat(2,1fr)}.role{min-height:0}.loop{grid-template-columns:1fr;gap:7px}.arrow{transform:rotate(90deg)}.value-list{grid-template-columns:repeat(2,1fr)}.mock-content{grid-template-columns:1fr}.mock-nav{display:none}.hint{display:none}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+/* ---- additions (same tokens, same look) ---- */
+.story-hero{display:grid;grid-template-columns:1fr 1fr;gap:4vw;align-items:center}
+.punch{margin-top:22px;font-size:clamp(18px,1.7vw,24px);font-weight:800;color:var(--ink)}
+.chat{background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);overflow:hidden}
+.chat-body{padding:16px;display:flex;flex-direction:column;gap:9px}
+.msg{max-width:82%;background:var(--soft);border-radius:14px 14px 14px 4px;padding:9px 13px;font-size:13px;line-height:1.45;align-self:flex-start;opacity:0;transform:translateY(10px)}
+.msg small{display:block;font-size:10px;font-weight:800;color:var(--teal);margin-bottom:3px}
+.msg.me{align-self:flex-end;background:rgba(255,138,101,.14);border-radius:14px 14px 4px 14px}.msg.me small{color:var(--coral)}
+body[dir=rtl] .msg{border-radius:14px 14px 4px 14px}body[dir=rtl] .msg.me{border-radius:14px 14px 14px 4px}
+.active .msg{animation:appear .5s cubic-bezier(.2,.8,.2,1) forwards}
+.active .b1{animation-delay:.5s}.active .b2{animation-delay:1.1s}.active .b3{animation-delay:1.7s}.active .b4{animation-delay:2.3s}.active .b5{animation-delay:2.9s}.active .b6{animation-delay:3.5s}
+@media(max-width:950px){.story-hero{grid-template-columns:1fr}}
+
+.pain{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:22px}
+.pain .card{padding:18px}.pain .card h3{font-size:16px}.pain .card p{font-size:12.5px}
+.hook{font-size:clamp(17px,1.6vw,22px);font-weight:800;color:var(--ink);margin:0 0 6px}
+.grid3 .card h3{font-size:17px}
+.story{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:22px}
+.story .role{min-height:0}.story .role p{font-size:12.5px}
+.story .before{font-size:11.5px;color:var(--coral);font-weight:700;margin:10px 0 4px}
+.story .after{font-size:11.5px;color:var(--teal);font-weight:700;margin:0}
+.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+.tier{background:var(--surface);border:1px solid var(--line);border-radius:19px;padding:20px;box-shadow:var(--shadow);position:relative}
+.tier.featured{border:2px solid var(--teal)}
+.tier .tag{position:absolute;top:-11px;inset-inline-start:18px;background:var(--teal);color:#fff;font-size:10px;font-weight:800;padding:4px 10px;border-radius:99px;letter-spacing:.05em}
+.tier .price{font-size:28px;font-weight:800;color:var(--teal);margin:6px 0 2px}.tier .price small{font-size:12px;color:var(--muted);font-weight:700}
+.tier p{font-size:12.5px;line-height:1.5}
+.streams{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.streams .chip{background:rgba(244,162,97,.16)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:19px;padding:20px;box-shadow:var(--shadow)}
+.stat .big{font-size:clamp(28px,3vw,40px);font-weight:800;line-height:1.1;margin-bottom:6px}
+.stat p{font-size:13px;line-height:1.5}.stat .src{display:block;font-size:10px;color:var(--muted);margin-top:8px;opacity:.8}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.split .card p{font-size:13px}
+.stack{display:grid;grid-template-columns:.9fr 1.1fr;gap:18px;margin-top:22px;align-items:start}
+.stackbox{background:var(--surface);border:1px solid var(--line);border-radius:19px;padding:20px;box-shadow:var(--shadow)}
+.stackrow{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:13px}.stackrow:last-child{border:0}
+.stackrow span{color:var(--muted);font-weight:600}.stackrow b{text-align:end}
+.challenges{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.challenges .card{padding:16px;border-top:3px solid var(--orange)}.challenges .card h3{font-size:15px}.challenges .card p{font-size:12.5px}
+.future{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+.future .card{padding:18px}.future .card h3{font-size:16px}.future .card p{font-size:12.5px}
+.future .ai{border-top:3px solid var(--mint)}
+.badge{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.06em;color:var(--teal);background:rgba(0,214,178,.14);border-radius:99px;padding:3px 9px;margin-bottom:8px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.cta .chip{background:var(--teal);color:#fff;font-size:12px;padding:10px 14px}
+@media(max-width:950px){.pain,.story{grid-template-columns:repeat(2,1fr)}.stack{grid-template-columns:1fr}.future{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:650px){.pain,.story,.tiers,.stats,.split,.challenges,.future{grid-template-columns:1fr}}
+.msg.b5{align-self:stretch;max-width:100%;border:2px solid var(--teal);background:rgba(0,214,178,.12);margin-top:6px}
+</style>
+</head>
+<body>
+<div class="deck">
+<header class="top">
+ <div class="brand"><span class="logo">✦</span><span>DENTIGO <small style="font-size:9px;color:var(--muted);letter-spacing:.08em" data-en="CLINIC MANAGEMENT PLATFORM" data-ar="منصة إدارة عيادات الأسنان">CLINIC MANAGEMENT PLATFORM</small></span></div>
+ <div class="actions"><span class="count" id="count" dir="ltr">01 / 09</span><button class="action" id="lang">عربي</button><button class="action" id="theme">☾ Dark</button><button class="action" id="full">⛶</button></div>
+</header>
+<div class="progress"><span id="bar"></span></div>
+<main>
+
+<!-- 0 · SELL (STORY) -->
+<section class="slide active">
+ <div class="story-hero">
+  <div>
+   <div class="eyebrow reveal" data-en="A normal day in the clinic" data-ar="يوم عادي في العيادة">A normal day in the clinic</div>
+   <h1 class="reveal" style="font-size:clamp(34px,3.7vw,52px)" data-en="A patient walks in. <span class='grad'>The doctor doesn’t have to remember a thing.</span>" data-ar="مريض داخل العيادة. <span class='grad'>والدكتور مش لازم يفتكر أي حاجة.</span>">A patient walks in. <span class='grad'>The doctor doesn’t have to remember a thing.</span></h1>
+   <p class="reveal" data-en="Every patient has their own Dental Case in Dentigo: treatment stage, X-rays, lab designs, measurements, reports and payments. One place, always up to date." data-ar="كل مريض ليه Dental Case خاص بيه في Dentigo: مرحلة العلاج، الأشعة، تصميمات المعمل، المقاسات، التقارير والمدفوعات. كله في مكان واحد ومحدّث دايمًا.">Every patient has their own Dental Case in Dentigo: treatment stage, X-rays, lab designs, measurements, reports and payments. One place, always up to date.</p>
+   <div class="punch reveal"><span data-en="That’s why we built" data-ar="عشان كده عملنا">That’s why we built</span> <b class="grad">Dentigo</b>.</div>
+   <div class="quote reveal" data-en="The doctor focuses on the patient in the chair, not on the paperwork." data-ar="الدكتور يركّز مع المريض اللي قدامه، مش مع الورق.">The doctor focuses on the patient in the chair, not on the paperwork.</div>
+  </div>
+  <div class="chat reveal">
+   <div class="mock-head"><i></i><i></i><i></i><span style="margin-inline-start:auto;font-size:10px;color:var(--muted)" data-en="Before &amp; after Dentigo" data-ar="قبل وبعد Dentigo">Before &amp; after Dentigo</span></div>
+   <div class="chat-body">
+    <div class="msg b1"><small data-en="🩺 Doctor · 3 weeks after the crown prep" data-ar="🩺 الدكتور · بعد 3 أسابيع من تحضير الطربوش">🩺 Doctor · 3 weeks after the crown prep</small><span data-en="Mr. Mohamed is here… where did we stop on his crown?" data-ar="أستاذ محمد وصل… إحنا وقفنا فين في الطربوش بتاعه؟">Mr. Mohamed is here… where did we stop on his crown?</span></div>
+    <div class="msg me b2"><small data-en="👩‍💼 Reception" data-ar="👩‍💼 الاستقبال">👩‍💼 Reception</small><span data-en="Let me check the notebook for what he paid, and ask the lab if the design is ready." data-ar="هراجع الدفتر أشوف دفع كام، وأسأل المعمل التصميم جهز ولا لأ.">Let me check the notebook for what he paid, and ask the lab if the design is ready.</span></div>
+    <div class="msg b3"><small data-en="🩺 Doctor" data-ar="🩺 الدكتور">🩺 Doctor</small><span data-en="And his shade, his measurements, his last X-ray… where are they?" data-ar="طب اللون والمقاسات وآخر أشعة… فين؟">And his shade, his measurements, his last X-ray… where are they?</span></div>
+    <div class="msg me b4"><small data-en="⏱ Without Dentigo" data-ar="⏱ من غير Dentigo">⏱ Without Dentigo</small><span data-en="10 minutes of the appointment gone before treatment even starts." data-ar="10 دقايق من الكشف ضاعوا قبل ما العلاج يبدأ.">10 minutes of the appointment gone before treatment even starts.</span></div>
+    <div class="msg b5"><small data-en="✦ With Dentigo · Mr. Mohamed’s Dental Case" data-ar="✦ مع Dentigo · Dental Case أستاذ محمد">✦ With Dentigo · Mr. Mohamed’s Dental Case</small><span data-en="🦷 Crown #36 · lab design received ✓<br>🎨 Shade + measurements saved · 🩻 X-ray attached<br>💳 Paid 3,000 of 5,000 EGP" data-ar="🦷 طربوش #36 · تصميم المعمل وصل ✓<br>🎨 اللون والمقاسات محفوظين · 🩻 الأشعة مرفقة<br>💳 دفع 3,000 من 5,000 ج.م">🦷 Crown #36 · lab design received ✓<br>🎨 Shade + measurements saved · 🩻 X-ray attached<br>💳 Paid 3,000 of 5,000 EGP</span></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 1 · PROBLEM (HOOK) -->
+<section class="slide">
+ <div class="eyebrow reveal" data-en="01 / The problem" data-ar="01 / المشكلة">01 / The problem</div>
+ <h2 class="reveal" data-en="Where is that patient’s lab design right now? <span class='grad'>Most clinics have to call to find out.</span>" data-ar="تصميم المعمل بتاع المريض ده فين دلوقتي؟ <span class='grad'>أغلب العيادات لازم تتصل علشان تعرف.</span>">Where is that patient’s lab design right now? <span class="grad">Most clinics have to call to find out.</span></h2>
+ <p class="reveal" data-en="One patient case passes through reception, the doctor, radiology and the lab. Today that journey is held together by paper files, notebooks and WhatsApp groups." data-ar="حالة المريض الواحدة بتعدي على الاستقبال والطبيب والأشعة والمعمل. والنهارده الرحلة دي ماشية بالورق والكشاكيل وجروبات الواتساب.">One patient case passes through reception, the doctor, radiology and the lab. Today that journey is held together by paper files, notebooks and WhatsApp groups.</p>
+ <div class="pain">
+  <article class="card problem reveal"><div class="icon">📅</div><h3 data-en="Messy scheduling" data-ar="مواعيد ملخبطة">Messy scheduling</h3><p data-en="Double bookings, forgotten follow-ups and no single patient record." data-ar="حجز مكرر، ومتابعات بتتنسي، ومفيش ملف واحد للمريض.">Double bookings, forgotten follow-ups and no single patient record.</p></article>
+  <article class="card problem reveal"><div class="icon">🩻</div><h3 data-en="Scattered X-rays" data-ar="أشعة متفرقة">Scattered X-rays</h3><p data-en="Images live on phones, USBs and chats — hard to find when the doctor needs them." data-ar="الصور على الموبايلات والفلاشات والشات، وصعب تلاقيها وقت ما الطبيب يحتاجها.">Images live on phones, USBs and chats — hard to find when the doctor needs them.</p></article>
+  <article class="card problem reveal"><div class="icon">🔁</div><h3 data-en="Lost lab revisions" data-ar="تعديلات المعمل بتضيع">Lost lab revisions</h3><p data-en="Which design version did the doctor approve? Feedback gets buried in messages." data-ar="أنهي نسخة من التصميم الطبيب وافق عليها؟ الملاحظات بتضيع وسط الرسايل.">Which design version did the doctor approve? Feedback gets buried in messages.</p></article>
+  <article class="card problem reveal"><div class="icon">💸</div><h3 data-en="Unclear money" data-ar="فلوس مش واضحة">Unclear money</h3><p data-en="Who paid, how much is left, what was cancelled? The owner can’t see it at a glance." data-ar="مين دفع؟ فاضل كام؟ إيه اللي اتلغى؟ صاحب العيادة مش شايف ده بنظرة واحدة.">Who paid, how much is left, what was cancelled? The owner can’t see it at a glance.</p></article>
+ </div>
+ <div class="quote reveal" data-en="Every lost case means wasted chair time, a frustrated patient — and money the clinic never collects." data-ar="كل حالة بتضيع معناها وقت كرسي مهدر، ومريض متضايق، وفلوس العيادة مش بتحصلها.">Every lost case means wasted chair time, a frustrated patient — and money the clinic never collects.</div>
+</section>
+
+<!-- 2 · SOLUTION = FEATURES -->
+<section class="slide">
+ <div class="eyebrow reveal" data-en="02 / The solution" data-ar="02 / الحل">02 / The solution</div>
+ <h2 class="reveal" data-en="Dentigo: one platform, <span class='grad'>every step of the case.</span>" data-ar="Dentigo: منصة واحدة <span class='grad'>لكل خطوة في الحالة.</span>">Dentigo: one platform, <span class="grad">every step of the case.</span></h2>
+ <p class="reveal" data-en="What we built — working features, each one aimed at a problem the clinic has today." data-ar="اللي عملناه فعلًا: فيتشرز شغالة، وكل واحدة بتحل مشكلة موجودة في العيادة النهارده.">What we built — working features, each one aimed at a problem the clinic has today.</p>
+ <div class="grid3">
+  <div class="card answer reveal"><div class="icon">♙</div><h3 data-en="Patients & appointments" data-ar="المرضى والمواعيد">Patients & appointments</h3><p data-en="Patient registration, one record per patient and appointment booking by the secretary." data-ar="تسجيل المرضى، وملف واحد لكل مريض، وحجز المواعيد عن طريق السكرتارية.">Patient registration, one record per patient and appointment booking by the secretary.</p></div>
+  <div class="card answer reveal"><div class="icon">✚</div><h3 data-en="Dental cases & treatment plans" data-ar="الحالات وخطط العلاج">Dental cases & treatment plans</h3><p data-en="The doctor records findings, the treatment plan and the agreed price on the case." data-ar="الطبيب بيسجل الفحص وخطة العلاج والسعر المتفق عليه جوه الحالة.">The doctor records findings, the treatment plan and the agreed price on the case.</p></div>
+  <div class="card answer reveal"><div class="icon">🩻</div><h3 data-en="Radiology tasks & imaging" data-ar="مهام الأشعة والصور">Radiology tasks & imaging</h3><p data-en="Assigned radiology tasks, with image files uploaded and viewed right on the case." data-ar="مهام أشعة بتتسند، والصور بتترفع وتتعرض جوه الحالة نفسها.">Assigned radiology tasks, with image files uploaded and viewed right on the case.</p></div>
+  <div class="card answer reveal"><div class="icon">🦷</div><h3 data-en="Lab design versions & revisions" data-ar="إصدارات تصميم المعمل والتعديلات">Lab design versions & revisions</h3><p data-en="The lab uploads versions; the doctor approves or sends a revision with feedback. The full history is kept." data-ar="المعمل بيرفع الإصدارات، والطبيب يوافق أو يطلب تعديل بملاحظات، والتاريخ كله محفوظ.">The lab uploads versions; the doctor approves or sends a revision with feedback. The full history is kept.</p></div>
+  <div class="card answer reveal"><div class="icon">＄</div><h3 data-en="Payments & balances" data-ar="المدفوعات والأرصدة (Stripe)">Payments & balances</h3><p data-en="Cash or online card payments through Stripe, with the balance always up to date. Cancelled payments stay in the log, so nothing disappears." data-ar="كاش أو دفع أونلاين بالكارت عن طريق Stripe، والمتبقي دايمًا محدّث. والمدفوعات الملغاة بتفضل في السجل فمفيش حاجة بتختفي.">Cash or online card payments through Stripe, with the balance always up to date. Cancelled payments stay in the log, so nothing disappears.</p></div>
+  <div class="card answer reveal"><div class="icon">📊</div><h3 data-en="Admin dashboard & role access" data-ar="لوحة الإدارة والصلاحيات">Admin dashboard & role access</h3><p data-en="Staff accounts across 5 roles, each seeing only what they need, plus an operational and financial overview." data-ar="حسابات للفريق على 5 أدوار، كل واحد بيشوف اللي يخصه بس، ومعاها نظرة تشغيلية ومالية.">Staff accounts across 5 roles, each seeing only what they need, plus an operational and financial overview.</p></div>
+ </div>
+</section>
+
+<!-- 3 · VALUE FOR USER (USER STORIES) -->
+<section class="slide">
+ <div class="eyebrow reveal" data-en="03 / Value for every user" data-ar="03 / القيمة لكل مستخدم">03 / Value for every user</div>
+ <h2 class="reveal" data-en="Everyone in the clinic <span class='grad'>gets time back.</span>" data-ar="كل واحد في العيادة <span class='grad'>بيكسب وقت.</span>">Everyone in the clinic <span class="grad">gets time back.</span></h2>
+ <div class="story">
+  <article class="role reveal"><div class="emoji">🩺</div><h3 data-en="The doctor" data-ar="الطبيب">The doctor</h3><p data-en="“I open the case and see the X-rays, the plan and the latest lab design together.”" data-ar="«بفتح الحالة وبلاقي الأشعة والخطة وآخر تصميم من المعمل قدامي.»">“I open the case and see the X-rays, the plan and the latest lab design together.”</p><div class="before" data-en="Before: scrolling chats for files" data-ar="قبل: بيدوّر في الشات على الملفات">Before: scrolling chats for files</div><div class="after" data-en="After: everything on one case" data-ar="بعد: كل حاجة في حالة واحدة">After: everything on one case</div></article>
+  <article class="role reveal"><div class="emoji">📋</div><h3 data-en="The secretary" data-ar="السكرتارية">The secretary</h3><p data-en="“I book, register and take payments in one place, and I always know the balance.”" data-ar="«بحجز وبسجل وبستلم الفلوس من مكان واحد، ودايمًا عارفة المتبقي.»">“I book, register and take payments in one place, and I always know the balance.”</p><div class="before" data-en="Before: notebooks & guesswork" data-ar="قبل: كشاكيل وتخمين">Before: notebooks & guesswork</div><div class="after" data-en="After: clean records, fast answers" data-ar="بعد: سجلات مظبوطة وإجابة سريعة">After: clean records, fast answers</div></article>
+  <article class="role reveal"><div class="emoji">🧑‍🔬</div><h3 data-en="The lab" data-ar="المعمل">The lab</h3><p data-en="“I get clear requests and written feedback for each version — no back-and-forth calls.”" data-ar="«بيوصلني طلب واضح وملاحظات مكتوبة على كل إصدار… من غير مكالمات رايح جاي.»">“I get clear requests and written feedback for each version — no back-and-forth calls.”</p><div class="before" data-en="Before: unclear revision requests" data-ar="قبل: طلبات تعديل مش واضحة">Before: unclear revision requests</div><div class="after" data-en="After: versioned, documented" data-ar="بعد: إصدارات متوثقة">After: versioned, documented</div></article>
+  <article class="role reveal"><div class="emoji">📈</div><h3 data-en="The clinic owner" data-ar="صاحب العيادة">The clinic owner</h3><p data-en="“I see the clinic’s activity and the money collected without asking anyone.”" data-ar="«بشوف نشاط العيادة والفلوس المُحصّلة من غير ما أسأل حد.»">“I see the clinic’s activity and the money collected without asking anyone.”</p><div class="before" data-en="Before: end-of-month surprises" data-ar="قبل: مفاجآت آخر الشهر">Before: end-of-month surprises</div><div class="after" data-en="After: live overview" data-ar="بعد: صورة لحظية">After: live overview</div></article>
+ </div>
+ <div class="quote reveal" data-en="Dentigo organizes the work around the team — it doesn’t replace the doctor’s professional judgment." data-ar="Dentigo بينظم الشغل حوالين الفريق، مش بيستبدل القرار المهني للطبيب.">Dentigo organizes the work around the team — it doesn’t replace the doctor’s professional judgment.</div>
+</section>
+
+<!-- 4 · BUSINESS MODEL -->
+<section class="slide">
+ <div class="eyebrow reveal" data-en="04 / Business model" data-ar="04 / نموذج العمل">04 / Business model</div>
+ <h2 class="reveal" data-en="How Dentigo makes money: <span class='grad'>a monthly subscription per clinic.</span>" data-ar="Dentigo بيكسب إزاي: <span class='grad'>اشتراك شهري لكل عيادة.</span>">How Dentigo makes money: <span class="grad">a monthly subscription per clinic.</span></h2>
+ <p class="reveal" data-en="Software as a Service (SaaS): clinics pay a small monthly fee instead of a big upfront license. Proposed pricing:" data-ar="برنامج كخدمة (SaaS): العيادة بتدفع اشتراك شهري بسيط بدل رخصة غالية مرة واحدة. الأسعار المقترحة:">Software as a Service (SaaS): clinics pay a small monthly fee instead of a big upfront license. Proposed pricing:</p>
+ <div class="tiers">
+  <div class="tier reveal"><h3 data-en="Starter" data-ar="البداية">Starter</h3><div class="price" dir="ltr">499 <small data-en="EGP / month" data-ar="جنيه / شهر">EGP / month</small></div><p data-en="1 doctor and a secretary. Patients, appointments, cases and payments." data-ar="طبيب واحد وسكرتارية: المرضى والمواعيد والحالات والمدفوعات.">1 doctor and a secretary. Patients, appointments, cases and payments.</p></div>
+  <div class="tier featured reveal"><span class="tag" data-en="MOST CLINICS" data-ar="الأنسب لأغلب العيادات">MOST CLINICS</span><h3 data-en="Clinic" data-ar="العيادة">Clinic</h3><div class="price" dir="ltr">999 <small data-en="EGP / month" data-ar="جنيه / شهر">EGP / month</small></div><p data-en="All 5 roles: radiology, lab workflow and admin dashboard included." data-ar="الـ5 أدوار كلهم، ومعاهم الأشعة وشغل المعمل ولوحة الإدارة.">All 5 roles: radiology, lab workflow and admin dashboard included.</p></div>
+  <div class="tier reveal"><h3 data-en="Multi-branch" data-ar="الفروع المتعددة">Multi-branch</h3><div class="price" data-en="Custom" data-ar="حسب الطلب">Custom</div><p data-en="Several branches under one owner, with priority support." data-ar="أكتر من فرع تحت إدارة واحدة، ودعم فني بأولوية.">Several branches under one owner, with priority support.</p></div>
+ </div>
+ <div class="streams reveal"><span class="chip" data-en="+ One-time setup & training fee" data-ar="+ رسوم تجهيز وتدريب مرة واحدة">+ One-time setup & training fee</span><span class="chip" data-en="+ Add-ons: extra imaging storage, SMS reminders" data-ar="+ إضافات: مساحة أشعة إضافية ورسايل تذكير">+ Add-ons: extra imaging storage, SMS reminders</span><span class="chip" data-en="+ Annual plan with a discount" data-ar="+ اشتراك سنوي بخصم">+ Annual plan with a discount</span></div>
+</section>
+
+<!-- 5 · MARKET -->
+<section class="slide">
+ <div class="eyebrow reveal" data-en="05 / The market" data-ar="05 / السوق">05 / The market</div>
+ <h2 class="reveal" data-en="A large market, <span class='grad'>still running on paper.</span>" data-ar="سوق كبير… <span class='grad'>لسه شغال بالورق.</span>">A large market, <span class="grad">still running on paper.</span></h2>
+ <div class="stats">
+  <div class="stat reveal"><div class="big grad" dir="ltr">9,700+</div><p data-en="Dental clinics listed across Egypt, concentrated in Cairo, Giza and Alexandria." data-ar="عيادة أسنان مسجلة في مصر، أغلبها في القاهرة والجيزة والإسكندرية.">Dental clinics listed across Egypt, concentrated in Cairo, Giza and Alexandria.</p><span class="src">poidata.io · Dec 2025</span></div>
+  <div class="stat reveal"><div class="big grad" dir="ltr">$1.97B</div><p data-en="Global dental practice software market in 2026, projected to reach $4.16B by 2035." data-ar="حجم سوق برامج إدارة عيادات الأسنان عالميًا في 2026، ومتوقع يوصل 4.16 مليار دولار في 2035.">Global dental practice software market in 2026, projected to reach $4.16B by 2035.</p><span class="src">Precedence Research · Feb 2026</span></div>
+  <div class="stat reveal"><div class="big grad" dir="ltr">8.6%</div><p data-en="Expected yearly growth (CAGR) as clinics move to cloud systems." data-ar="معدل النمو السنوي المتوقع مع تحوّل العيادات للأنظمة السحابية.">Expected yearly growth (CAGR) as clinics move to cloud systems.</p><span class="src">Precedence Research · Feb 2026</span></div>
+ </div>
+ <div class="split">
+  <div class="card answer reveal"><h3 data-en="Who we target first" data-ar="بنستهدف مين الأول">Who we target first</h3><p data-en="Private clinics with 1–5 doctors that work with an external lab and still rely on paper and WhatsApp. They’re too small for expensive foreign systems but feel the pain every day." data-ar="العيادات الخاصة اللي فيها من 1 لـ5 أطباء، وبتتعامل مع معمل خارجي، ولسه معتمدة على الورق والواتساب. صغيرة على الأنظمة الأجنبية الغالية، بس بتعاني من المشكلة كل يوم.">Private clinics with 1–5 doctors that work with an external lab and still rely on paper and WhatsApp. They’re too small for expensive foreign systems but feel the pain every day.</p></div>
+  <div class="card answer reveal"><h3 data-en="What 1% looks like" data-ar="لو أخدنا 1% بس">What 1% looks like</h3><p data-en="1% of Egypt’s clinics ≈ 97 clinics × 999 EGP × 12 months ≈ <b>1.16M EGP a year</b> in recurring revenue, before add-ons or expansion to the Gulf." data-ar="1% من عيادات مصر ≈ 97 عيادة × 999 جنيه × 12 شهر ≈ <b>1.16 مليون جنيه في السنة</b> دخل متكرر، قبل الإضافات أو التوسع في الخليج.">1% of Egypt’s clinics ≈ 97 clinics × 999 EGP × 12 months ≈ <b>1.16M EGP a year</b> in recurring revenue, before add-ons or expansion to the Gulf.</p></div>
+ </div>
+</section>
+
+<!-- 6 · TECH -->
+<section class="slide">
+ <div class="eyebrow reveal" data-en="06 / Technology & challenges" data-ar="06 / التكنولوجيا والتحديات">06 / Technology & challenges</div>
+ <h2 class="reveal" data-en="How we built it — <span class='grad'>and what was hard.</span>" data-ar="بنيناه إزاي… <span class='grad'>وإيه اللي كان صعب.</span>">How we built it — <span class="grad">and what was hard.</span></h2>
+ <div class="stack">
+  <div class="stackbox reveal">
+   <h3 data-en="Our stack" data-ar="الأدوات اللي استخدمناها">Our stack</h3>
+   <div class="stackrow"><span>Backend</span><b>ASP.NET Core MVC (.NET)</b></div>
+   <div class="stackrow"><span>Data</span><b>Entity Framework Core · SQL Server</b></div>
+   <div class="stackrow"><span>Auth</span><b>Cookie Authentication · Role-based access</b></div>
+   <div class="stackrow"><span>Payments</span><b>Stripe Checkout + Webhook · Cash</b></div>
+   <div class="stackrow"><span>Files</span><b>Image & design file storage</b></div>
+   <div class="stackrow"><span>Frontend</span><b>Razor Views · Bilingual (AR / EN)</b></div>
+   <div class="stackrow"><span>Tools</span><b>Git · GitHub</b></div>
+  </div>
+  <div class="challenges">
+   <div class="card reveal"><h3 data-en="5 roles, strict permissions" data-ar="5 أدوار بصلاحيات دقيقة">5 roles, strict permissions</h3><p data-en="Each role sees and edits only its own part. The admin oversees but can’t act as a doctor." data-ar="كل دور بيشوف ويعدّل الجزء بتاعه بس، والأدمن بيتابع لكن مايقدرش يشتغل كطبيب.">Each role sees and edits only its own part. The admin oversees but can’t act as a doctor.</p></div>
+   <div class="card reveal"><h3 data-en="Large medical files" data-ar="ملفات طبية كبيرة">Large medical files</h3><p data-en="Uploading, storing and serving X-rays and design files safely and quickly." data-ar="رفع وتخزين وعرض الأشعة وملفات التصميم بأمان وبسرعة.">Uploading, storing and serving X-rays and design files safely and quickly.</p></div>
+   <div class="card reveal"><h3 data-en="Revision loop & versioning" data-ar="دورة التعديل والإصدارات">Revision loop & versioning</h3><p data-en="Modelling a non-linear workflow: request → version → approve or revise, with the history kept." data-ar="تصميم شغل مش ماشي في خط مستقيم: طلب ← إصدار ← موافقة أو تعديل، مع حفظ التاريخ.">Modelling a non-linear workflow: request → version → approve or revise, with the history kept.</p></div>
+   <div class="card reveal"><h3 data-en="Payment integrity" data-ar="سلامة بيانات الدفع">Payment integrity</h3><p data-en="Payments are cancelled, never deleted, so balances always add up and can be audited." data-ar="الدفع بالكارت بيتأكد من Stripe نفسه (Webhook)، والمدفوعات بتتلغي ومش بتتمسح، علشان الأرصدة تفضل مظبوطة وتقدر تتراجع.">Card payments are confirmed with Stripe itself (webhook), and payments are cancelled, never deleted, so balances always add up and can be audited.</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- 7 · FUTURE -->
+<section class="slide">
+ <div class="eyebrow reveal" data-en="07 / What’s next" data-ar="07 / الخطوة الجاية">07 / What’s next</div>
+ <h2 class="reveal" data-en="Where Dentigo goes next: <span class='grad'>a smarter clinic with AI.</span>" data-ar="Dentigo رايح فين: <span class='grad'>عيادة أذكى بالذكاء الاصطناعي.</span>">Where Dentigo goes next: <span class="grad">a smarter clinic with AI.</span></h2>
+ <div class="future">
+  <div class="card ai reveal"><span class="badge">AI</span><h3 data-en="AI X-ray assistant" data-ar="مساعد ذكي للأشعة">AI X-ray assistant</h3><p data-en="Highlights possible findings on radiographs for the doctor to confirm." data-ar="بيلفت نظر الطبيب لملاحظات محتملة في الأشعة، والطبيب هو اللي يأكد.">Highlights possible findings on radiographs for the doctor to confirm.</p></div>
+  <div class="card ai reveal"><span class="badge">AI</span><h3 data-en="Smart case summaries" data-ar="ملخصات ذكية للحالة">Smart case summaries</h3><p data-en="Turns case notes into a clear summary and drafts lab instructions." data-ar="بيحوّل ملاحظات الحالة لملخص واضح وبيجهز مسودة تعليمات المعمل.">Turns case notes into a clear summary and drafts lab instructions.</p></div>
+  <div class="card ai reveal"><span class="badge">AI</span><h3 data-en="No-show prediction" data-ar="توقع الغياب">No-show prediction</h3><p data-en="Flags appointments likely to be missed and sends reminders automatically." data-ar="بيحدد المواعيد اللي غالبًا هتتفوّت وبيبعت تذكير أوتوماتيك.">Flags appointments likely to be missed and sends reminders automatically.</p></div>
+  <div class="card reveal"><div class="icon">📱</div><h3 data-en="Patient app & online booking" data-ar="تطبيق للمريض وحجز أونلاين">Patient app & online booking</h3><p data-en="Patients book, get reminders and see their treatment plan." data-ar="المريض يحجز ويستلم التذكير ويشوف خطة علاجه.">Patients book, get reminders and see their treatment plan.</p></div>
+  <div class="card reveal"><div class="icon">💳</div><h3 data-en="Receipts & in-app refunds" data-ar="إيصالات واسترداد من داخل النظام">Receipts & in-app refunds</h3><p data-en="PDF receipts for every payment, and card refunds without leaving Dentigo." data-ar="إيصال PDF لكل دفعة، واسترداد المبلغ للكارت من غير ما نخرج من Dentigo.">PDF receipts for every payment, and card refunds without leaving Dentigo.</p></div>
+  <div class="card reveal"><div class="icon">🏥</div><h3 data-en="Multi-branch & lab network" data-ar="الفروع وشبكة المعامل">Multi-branch & lab network</h3><p data-en="Manage several branches and connect clinics with partner labs." data-ar="إدارة أكتر من فرع، وربط العيادات بالمعامل الشريكة.">Manage several branches and connect clinics with partner labs.</p></div>
+ </div>
+</section>
+
+<!-- 8 · CLOSING -->
+<section class="slide">
+ <div class="hero">
+  <div><div class="eyebrow reveal" data-en="08 / Closing" data-ar="08 / الختام">08 / Closing</div>
+   <h1 class="reveal"><span class="grad">Dentigo</span><br><span data-en="Less chasing. More treating." data-ar="مطاردة أقل… وعلاج أكتر.">Less chasing. More treating.</span></h1>
+   <p class="reveal" data-en="A working platform, a clear business model and a large, under-served market. Dentigo is ready to run in a real clinic." data-ar="منصة شغالة، ونموذج عمل واضح، وسوق كبير محتاج الحل ده. Dentigo جاهز يشتغل في عيادة حقيقية.">A working platform, a clear business model and a large, under-served market. Dentigo is ready to run in a real clinic.</p>
+   <div class="cta reveal"><span class="chip" data-en="Live demo" data-ar="ديمو مباشر">Live demo</span><span class="chip" data-en="Pilot with your clinic" data-ar="تجربة في عيادتك">Pilot with your clinic</span></div>
+   <h3 class="reveal" style="margin-top:25px" data-en="Thank you" data-ar="شكرًا لحسن استماعكم">Thank you</h3>
+   <p class="reveal" style="font-size:14px" data-en="Questions & discussion" data-ar="الأسئلة والمناقشة">Questions & discussion</p>
+  </div>
+  <div class="endmark reveal">🦷</div>
+ </div>
+</section>
+</main>
+<footer class="bottom"><span class="hint" id="hint">Use ← → to move between slides</span><div class="nav"><button id="prev" aria-label="Previous">←</button><button id="next" aria-label="Next">→</button></div></footer>
+</div>
+<script>
+const slides=[...document.querySelectorAll('.slide')];let at=0,language='en';
+const el=id=>document.getElementById(id);
+function draw(){slides.forEach((s,i)=>s.classList.toggle('active',i===at));el('count').textContent=String(at+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');el('bar').style.width=((at+1)/slides.length*100)+'%';el('prev').style.opacity=at===0?'.35':'1';el('next').style.opacity=at===slides.length-1?'.35':'1'}
+function go(n){at=Math.max(0,Math.min(slides.length-1,n));draw()}
+function setLanguage(l){language=l;document.documentElement.lang=l;document.body.dir=l==='ar'?'rtl':'ltr';document.querySelectorAll('[data-en][data-ar]').forEach(node=>node.innerHTML=node.dataset[l]);el('lang').textContent=l==='en'?'عربي':'English';el('hint').textContent=l==='en'?'Use ← → to move between slides':'استخدمي الأسهم للتنقل بين الشرائح';draw()}
+el('prev').onclick=()=>go(at-1);el('next').onclick=()=>go(at+1);
+el('lang').onclick=()=>setLanguage(language==='en'?'ar':'en');
+el('theme').onclick=()=>{document.body.classList.toggle('dark');el('theme').textContent=document.body.classList.contains('dark')?'☀ Light':'☾ Dark'};
+el('full').onclick=()=>{if(!document.fullscreenElement)document.documentElement.requestFullscreen?.();else document.exitFullscreen?.()};
+document.addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(at+1)}else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(at-1)}else if(e.key==='Home')go(0);else if(e.key==='End')go(slides.length-1)});
+let touch=0;document.addEventListener('touchstart',e=>touch=e.touches[0].clientX,{passive:true});document.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-touch;if(Math.abs(dx)>65)go(at+(dx<0?1:-1))},{passive:true});
+draw();
+</script>
+</body></html>
